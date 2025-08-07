@@ -1,0 +1,20 @@
+pipeline {
+  agent any
+  parameters {
+    string(name: 'GIT_REPO',
+           defaultValue: '',
+           description: 'Git URL to clone')
+  }
+  stages {
+    stage('Checkout') {
+      steps {
+        // simple git checkout
+        git url: params.GIT_REPO,
+            credentialsId: 'ssh-creds-id'
+      }
+    }
+  }
+  post {
+    always { cleanWs() }
+  }
+}
